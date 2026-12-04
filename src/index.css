@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-obsidian: #07080a;
+  --color-steel: #0d0f14;
+  --color-hairline: #1e232d;
+  --color-bone: #ece8e0;
+  --color-ash: #848c9b;
+  /* Metadata text. Lifted from the brief's #4B5260 (2.3:1) to pass WCAG AA (4.5:1) on steel. */
+  --color-meta: #767e8f;
+  /* Decorative only (grid lines, dividers): the brief's metadata grey. */
+  --color-faint: #4b5260;
+  --color-ice: #9db4cc;
+  --color-crimson: #e52e3d;
+  /* Crimson lifted for small text on steel (AA). Fills and borders use crimson. */
+  --color-crimson-hi: #f2525f;
+  --color-phosphor: #2ee59d;
+  --color-amber: #f5a623;
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-obsidian);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+  }
+
+  /* Dot grid + scanlines. Decorative, 3.5% opacity, never catches the pointer. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image:
+      radial-gradient(var(--color-bone) 1px, transparent 1px),
+      repeating-linear-gradient(0deg, var(--color-bone) 0 1px, transparent 1px 4px);
+    background-size: 24px 24px, 100% 4px;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  .tnum,
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-phosphor);
+    outline-offset: 2px;
+  }
+
+  button,
+  input,
+  textarea {
+    transition:
+      border-color 120ms ease,
+      background-color 120ms ease,
+      color 120ms ease,
+      opacity 120ms ease;
+  }
+}
+
+@keyframes led-blink {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes vital-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes boot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.led {
+  animation: led-blink 1.2s steps(1) infinite;
+}
+
+.vital-bar {
+  transform-origin: bottom;
+  animation: vital-bar 0.9s ease-in-out infinite;
+}
+
+.boot-fill {
+  transform-origin: left;
+  animation: boot-fill 400ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

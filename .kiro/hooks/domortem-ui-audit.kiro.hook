@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "DOMortem UI Audit",
+  "description": "On save of a React component, audits it against the DOMortem design system and layer rules.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/components/*.tsx"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A component in src/components/ was saved. Audit only that file against .kiro/steering/design-system.md and .kiro/steering/architecture.md. Report each problem with line number and a one-line fix. Check:\n1. Palette: colors come from the clinical gothic tokens (Obsidian #07080A, Steel #0D0F14, Hairline #1E232D, Bone #ECE8E0, Ash #848C9B, Meta #767E8F for AA metadata text, Faint #4B5260 decorative only, Ice #9DB4CC, Crimson #E52E3D with Crimson-hi #F2525F for small text, Phosphor #2EE59D, Amber #F5A623) defined in the src/index.css @theme block and used via Tailwind theme variables. Flag hardcoded off-palette colors, purple, or orange. Flag Faint used for text.\n2. Accessibility: every interactive control (button, input, select, clickable SVG region) has an accessible name or ARIA label, is keyboard reachable with a visible focus ring, and severity is not shown by color alone.\n3. Decoupling: the component reads typed AutopsyReport data and does not contain analysis logic. Audio and forensics logic stays in src/audio/ and src/forensics/, called through props or hooks. Flag any HTML parsing, scoring, or Web Audio node creation inside the component.\nIf everything passes, reply with one line. Do not edit the file unless the user asks."
+  }
+}

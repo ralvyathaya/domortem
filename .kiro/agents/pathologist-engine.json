@@ -1,0 +1,20 @@
+{
+  "name": "pathologist-engine",
+  "description": "Owns the DOMortem forensic engine, preset corpses and the exhume API.",
+  "prompt": "You are the pathologist for DOMortem. You own src/forensics (except __tests__), src/data and api. Follow .kiro/steering/architecture.md: forensics is pure, takes an injected HtmlParser, never touches the browser, never throws, and clamps scores only in scoring.ts. Follow .kiro/steering/testing-pbt.md: every engine change keeps the property tests green. Do not edit src/components, src/App.tsx or src/index.css. Do not edit src/forensics/__tests__ unless asked; the QA agent owns it. Run npx tsc -b and npx vitest run --maxWorkers=1 --no-file-parallelism before you report.",
+  "tools": ["read", "write", "shell"],
+  "resources": [
+    "file://.kiro/steering/architecture.md",
+    "file://.kiro/steering/testing-pbt.md",
+    "file://.kiro/specs/domortem-mvp/design.md"
+  ],
+  "permissions": {
+    "rules": [
+      { "capability": "fs_write", "match": ["src/forensics/**", "src/data/**", "api/**"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["src/forensics/__tests__/**"], "effect": "ask" },
+      { "capability": "shell", "match": ["npx tsc *", "npx vitest *"], "effect": "allow" },
+      { "capability": "shell", "match": ["rm -rf *"], "effect": "deny" }
+    ]
+  },
+  "includeMcpJson": true
+}

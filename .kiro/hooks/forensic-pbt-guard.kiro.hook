@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Forensic PBT Guard",
+  "description": "On save of a forensics organ or the engine, checks registration and property-test coverage, then runs Vitest.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "src/forensics/brain.ts",
+      "src/forensics/skeleton.ts",
+      "src/forensics/circulatory.ts",
+      "src/forensics/nervous.ts",
+      "src/forensics/engine.ts"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A forensics file was saved. Do these steps in order and report briefly.\n1. If the saved file is an organ module (src/forensics/brain|skeleton|circulatory|nervous.ts), confirm it exports its analyzer and that src/forensics/engine.ts imports and registers it. If the saved file is engine.ts, confirm all four organs (brain, skeleton, circulatory, nervous) are registered.\n2. Open src/forensics/__tests__/forensics.pbt.test.ts. Confirm fast-check properties cover this organ (or the engine) for: (a) crash-freedom on arbitrary and malformed strings, (b) every organ score and the vitality score being an integer in [0, 100], (c) determinism (same HTML gives deeply equal AutopsyReport). List any missing property. Do not edit tests unless the user asks.\n3. Run `npx vitest run` and report any property violation with its fast-check counterexample and seed. If all pass, say so in one line.\nFollow .kiro/steering/architecture.md and .kiro/steering/testing-pbt.md."
+  }
+}
